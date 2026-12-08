@@ -1,3 +1,82 @@
 # GIO Edge Lab
 
-Quantitative strategy validation for Solana pools on CoinGecko onchain OHLCV. Work in progress; full README follows.
+**Most trading strategies die out of sample. Edge Lab shows which ones, and why.**
+
+GIO Edge Lab is a quantitative strategy validation engine for Solana tokens and pools, built for the CoinGecko × Superteam *Long Tail* hackathon, track **Trading & Financial Markets**. It runs momentum, breakout and mean-reversion rules on CoinGecko onchain (GeckoTerminal) OHLCV with walk-forward testing, AMM-aware slippage and fees, a launch cohort that keeps the dead pools, live paper trading with pre-registered parameters, and the **Strategy Autopsy**: a rule-by-rule explanation of why a strategy failed or held up.
+
+- Live app: **deployment pending owner approval** (see "Deployment" below). Screenshots in [docs/screenshots](docs/screenshots) are of the production build of this commit running against the live data branch.
+- Data branch (public, append-only, written by GitHub Actions): https://github.com/profit44/gio-edge-lab/tree/data
+- Built from scratch on 8 Dec 2026, inside the hackathon window. Independent codebase; it shares conventions (CoinGecko client, devnet anchoring) with the author's GIO Flowmap but no product code.
+
+## What the current data says (study of 8 Dec 2026, 08:27 UTC)
+
+| | |
+|---|---|
+| Pool × strategy tests | 54 (18 established Solana pools × 3 rules, ≈3,000 hourly bars each) |
+| Naive full-history optimisation looks profitable | **29 / 54** |
+| Walk-forward, after costs, profitable | **4 / 54** |
+| Mean result per $1,000 position | naive **+2.9%** → walk-forward **−19.1%** |
+| Profitable before vs after costs (out of sample) | 21 → 4 |
+| Verdicts | 0 survive · 3 fragile edge · 35 no edge · 16 insufficient evidence |
+| Launch cohort | 142 PumpSwap pools created 30 Nov–1 Dec 2026, **141 dead** a week later |
+
+These numbers are recomputed every pipeline run; the site shows the current ones. Nothing here is tuned to look good.
+
+## Pages
+
+| Page | What it answers |
+|---|---|
+| `/` Overview | How many strategies survive honest testing, and why the others died |
+| `/lab` | Run walk-forward + autopsy in the browser on any stored pool (or any Solana pool address, live, when the server key is set). Change size, fee, impact. "My parameters" mode shows an in-sample backtest with a warning |
+| `/autopsy`, `/autopsy/[pool]/[strategy]` | **Strategy Autopsy**: verdict, findings with the numbers that triggered them, folds, out-of-sample equity (net / gross / buy & hold), capacity curve, P&L by regime, parameter surface, every trade |
+| `/survivorship` | Same rules on a frozen launch cohort that includes dead pools vs survivor-only subsets |
+| `/paper` | Live paper trading: 18 books with parameters frozen and hash-anchored before trading started; append-only ledger |
+| `/reports` | Hourly evidence reports; SHA-256 anchored on Solana devnet with one-click verification |
+| `/method` | Every rule, threshold, endpoint and limit |
+
+API: `/api/health`, `/api/study`, `/api/series/[address]`, `/api/backtest?pool=&strategy=&size=&fee=`, `/api/ohlcv/[address]` (live CoinGecko), `/api/reports/[id]/verify`.
+
+## Architecture
+
+```
+GitHub Actions (hourly; daily full refresh)  .github/workflows/pipeline.yml
+  scripts/collect.ts ── CoinGecko Pro API (≤7 calls/hour, ≈30/day full) ──┐
+  scripts/run.ts     ── lib/engine/* (pure TS, unit-tested)               │→ study/, paper/, reports/
+  scripts/anchor.ts  ── SPL Memo on Solana devnet (report SHA-256)        │
+  commit → branch "data" (public, append-only)  ◄─────────────────────────┘
+
+Next.js 15 on Vercel (App Router, ISR 5 min)
+  pages read the data branch (raw.githubusercontent.com)
+  /lab runs the same engine in the browser
+  /api/ohlcv/* calls CoinGecko through a server proxy (key never in the browser)
+  /api/reports/*/verify reads Solana devnet
+```
+
+Engine (`lib/engine`): `ohlcv.ts` (parse/clean), `indicators.ts` (causal), `strategies.ts`, `costs.ts` (fees + constant-product / square-root impact), `backtest.ts` (next-bar-open fills), `metrics.ts`, `stats.ts` (Deflated Sharpe), `walkforward.ts`, `regime.ts`, `autopsy.ts`, `analyze.ts`, `cohort.ts` (survivorship test), `paper.ts` (forward books + append-only ledger).
+
+## Honesty rules built in
+- **No look-ahead**: decisions at bar close, fills at the next bar's open; impact inputs come from the decision bar. Tests replace the future with garbage and assert identical decisions, trades, equity and walk-forward parameter choices.
+- **Survivorship**: the launch cohort was frozen before outcomes were known and keeps every dead pool; trades open when a pool's history ends are closed at the last price with maximum impact. Established pools are labelled survivors everywhere.
+- **No fabricated profit**: fixed notional, costs on every fill, no fill when cost cannot be estimated, bad wicks clamped, gaps never interpolated. Bad results are shown.
+- **Paper trading cannot be retro-fitted**: parameters frozen in `paper/registry.json`, SHA-256 anchored on devnet in the first report (`el-202612080758`, tx `2wxNDraS…eq9W`); the ledger is append-only.
+
+## Run it yourself
+
+```bash
+npm ci
+cp .env.example .env.local        # add COINGECKO_API_KEY (Pro or Demo plan; set COINGECKO_API_PLAN=demo for Demo)
+npm test                          # 34 unit tests, no network
+npx tsx scripts/collect.ts --mode full --store store   # ≈180 calls the first time (launch cohort), ≈30 afterwards
+npx tsx scripts/run.ts --store store                   # study + paper + report
+npm run build && npm start
+```
+Set `DATA_BASE_URL` to serve your own data branch.
+
+## Deployment
+Vercel project `gio-edge-lab` (team profit44). Needs: `COINGECKO_API_KEY` set in Vercel → Settings → Environment Variables (only for live custom pools in the Lab; everything else reads the data branch). The GitHub Actions secrets `COINGECKO_API_KEY` and `DEVNET_SECRET_KEY` are set.
+
+## Docs
+[COINGECKO.md](docs/COINGECKO.md) · [SOLANA.md](docs/SOLANA.md) · [METHODOLOGY.md](docs/METHODOLOGY.md) · [SECURITY.md](docs/SECURITY.md) · [TESTING.md](docs/TESTING.md)
+
+## License
+MIT. Research output, not financial advice.
