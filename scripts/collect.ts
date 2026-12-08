@@ -9,6 +9,7 @@ import { join } from "node:path";
 import { cg, sourceLog } from "../lib/cg/client";
 import { toPoolMeta, pickEstablished, classifyStatus } from "../lib/universe";
 import { parseOhlcv, mergeBars, toTuples, fromTuples } from "../lib/engine/ohlcv";
+import { rpc, KNOWN_PROGRAMS } from "../lib/solana/rpc";
 import { BAR_SECONDS, type PoolMeta, type SeriesFile, type Timeframe } from "../lib/types";
 
 const args = process.argv.slice(2);
@@ -89,6 +90,15 @@ async function full() {
   for (const p of est) { const old = existsSync(join(STORE, `series/${p.address}.json`)); await fetchSeries(p, "hour", 1000, undefined, old ? 1 : 3); }
   for (const p of lc) if (!existsSync(join(STORE, `series/${p.address}.json`))) await fetchSeries(p, "minute5", 1000, p.createdAt ? Math.floor(Date.parse(p.createdAt) / 1000) + 1000 * 300 : undefined);
   await refreshSol(45);
+  // Read-only Solana mainnet check: does each established pool account exist, and which DEX program owns it?
+  for (const p of est) {
+    try {
+      const info: any = await rpc("getAccountInfo", [p.address, { encoding: "base64", dataSlice: { offset: 0, length: 0 }, commitment: "confirmed" }]);
+      const owner = info?.value?.owner ?? null;
+      p.onchain = { owner, program: owner ? KNOWN_PROGRAMS[owner] ?? null : null, exists: !!info?.value, slot: info?.context?.slot ?? null, checkedAt: new Date().toISOString() };
+    } catch { p.onchain = { owner: null, program: null, exists: false, slot: null, checkedAt: new Date().toISOString() }; }
+  }
+  wr("universe.json", uni);
 }
 
 async function paper() {

@@ -20,6 +20,8 @@ export interface PoolMeta {
   cohort: Cohort;
   status: PoolStatus;
   reserveAt: string;
+  /** Read-only Solana mainnet check of the pool account (owner program), when collected. */
+  onchain?: { owner: string | null; program: string | null; exists: boolean; slot: number | null; checkedAt: string };
 }
 
 export interface DataQuality { bars: number; clampedWicks: number; droppedBars: number; gaps: number; firstT: number | null; lastT: number | null }
