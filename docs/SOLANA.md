@@ -5,4 +5,6 @@
 3. **Pre-registration of paper trading.** The first report (`el-202612080758`) contains the SHA-256 of `paper/registry.json` (`db315e82…dfe7`), anchored in devnet tx `2wxNDraSjhVGVV58wVTX8xdncF3qVLcyD6LhPnnTpFgU4TQtrBPfafsnhDcB7d1mGUvUqdf9KGreeajsTMd2eq9W` (slot 530755112). Parameters therefore cannot be changed after trading started without breaking the hash.
 4. **Verification.** `/api/reports/[id]/verify` fetches the report, recomputes its canonical-JSON SHA-256, reads the transaction from devnet (`getTransaction`) and compares the memo. Verified locally for `el-202612080758` on 8 Dec 2026.
 
-Signer (devnet only): `BhaNoNBzdfNU4wBcAE3SvtR5gw5eDcTY1RmuNSMmZ8nh`. No mainnet transactions, no wallet connection, no user funds.
+5. **Read-only mainnet checks.** The daily full collection calls getAccountInfo for every established pool and records the owning program (PumpSwap AMM, Orca Whirlpools, Raydium AMM v4 / CLMM, Meteora DLMM); all 18 pools resolved on 8 Dec 2026 and the owner is shown on each autopsy page.
+
+Signer (devnet only): `BhaNoNBzdfNU4wBcAE3SvtR5gw5eDcTY1RmuNSMmZ8nh`. No mainnet writes, no wallet connection, no user funds.
