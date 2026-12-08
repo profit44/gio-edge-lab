@@ -1,0 +1,368 @@
+{
+  "v": 1,
+  "createdAt": "2026-12-08T07:58:55.798Z",
+  "startT": 1796716800,
+  "note": "Parameters are each strategy's walk-forward choice from its last in-sample window, all chosen on data before startT. Frozen: never edited after creation.",
+  "books": [
+    {
+      "id": "PUMP-USDC-momentum",
+      "pool": "2uF4Xh61rDwxnG9woyxsVQP7zuA6kLFpb3NvnRQeoiSd",
+      "poolName": "PUMP / USDC",
+      "strategy": "momentum",
+      "params": {
+        "lookback": 24,
+        "threshold": 0.1,
+        "maxHold": 12
+      },
+      "sizeUsd": 1000,
+      "costs": {
+        "feePct": 0.25,
+        "networkFeeUsd": 0.01,
+        "sqrtK": 1,
+        "maxImpact": 0.95
+      },
+      "verdictAtRegistration": "NO EDGE",
+      "quoteReserveUsd": 8742279.640639607
+    },
+    {
+      "id": "PUMP-USDC-breakout",
+      "pool": "2uF4Xh61rDwxnG9woyxsVQP7zuA6kLFpb3NvnRQeoiSd",
+      "poolName": "PUMP / USDC",
+      "strategy": "breakout",
+      "params": {
+        "entryN": 96,
+        "exitN": 12,
+        "volMult": 1.5
+      },
+      "sizeUsd": 1000,
+      "costs": {
+        "feePct": 0.25,
+        "networkFeeUsd": 0.01,
+        "sqrtK": 1,
+        "maxImpact": 0.95
+      },
+      "verdictAtRegistration": "INSUFFICIENT EVIDENCE",
+      "quoteReserveUsd": 8742279.640639607
+    },
+    {
+      "id": "PUMP-USDC-meanrev",
+      "pool": "2uF4Xh61rDwxnG9woyxsVQP7zuA6kLFpb3NvnRQeoiSd",
+      "poolName": "PUMP / USDC",
+      "strategy": "meanrev",
+      "params": {
+        "n": 96,
+        "z": 2.5,
+        "maxHold": 24
+      },
+      "sizeUsd": 1000,
+      "costs": {
+        "feePct": 0.25,
+        "networkFeeUsd": 0.01,
+        "sqrtK": 1,
+        "maxImpact": 0.95
+      },
+      "verdictAtRegistration": "NO EDGE",
+      "quoteReserveUsd": 8742279.640639607
+    },
+    {
+      "id": "SOL-USDC-momentum",
+      "pool": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+      "poolName": "SOL / USDC",
+      "strategy": "momentum",
+      "params": {
+        "lookback": 48,
+        "threshold": 0.05,
+        "maxHold": 12
+      },
+      "sizeUsd": 1000,
+      "costs": {
+        "feePct": 0.25,
+        "networkFeeUsd": 0.01,
+        "sqrtK": 1,
+        "maxImpact": 0.95
+      },
+      "verdictAtRegistration": "NO EDGE",
+      "quoteReserveUsd": 2158776.772710976
+    },
+    {
+      "id": "SOL-USDC-breakout",
+      "pool": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+      "poolName": "SOL / USDC",
+      "strategy": "breakout",
+      "params": {
+        "entryN": 24,
+        "exitN": 12,
+        "volMult": 1
+      },
+      "sizeUsd": 1000,
+      "costs": {
+        "feePct": 0.25,
+        "networkFeeUsd": 0.01,
+        "sqrtK": 1,
+        "maxImpact": 0.95
+      },
+      "verdictAtRegistration": "NO EDGE",
+      "quoteReserveUsd": 2158776.772710976
+    },
+    {
+      "id": "SOL-USDC-meanrev",
+      "pool": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+      "poolName": "SOL / USDC",
+      "strategy": "meanrev",
+      "params": {
+        "n": 48,
+        "z": 2.5,
+        "maxHold": 12
+      },
+      "sizeUsd": 1000,
+      "costs": {
+        "feePct": 0.25,
+        "networkFeeUsd": 0.01,
+        "sqrtK": 1,
+        "maxImpact": 0.95
+      },
+      "verdictAtRegistration": "NO EDGE",
+      "quoteReserveUsd": 2158776.772710976
+    },
+    {
+      "id": "BOME-SOL-momentum",
+      "pool": "DSUvc5qf5LJHHV5e2tD184ixotSnCnwj7i4jJa4Xsrmt",
+      "poolName": "BOME / SOL",
+      "strategy": "momentum",
+      "params": {
+        "lookback": 48,
+        "threshold": 0.1,
+        "maxHold": 48
+      },
+      "sizeUsd": 1000,
+      "costs": {
+        "feePct": 0.25,
+        "networkFeeUsd": 0.01,
+        "sqrtK": 1,
+        "maxImpact": 0.95
+      },
+      "verdictAtRegistration": "NO EDGE",
+      "quoteReserveUsd": 4231304.188031878
+    },
+    {
+      "id": "BOME-SOL-breakout",
+      "pool": "DSUvc5qf5LJHHV5e2tD184ixotSnCnwj7i4jJa4Xsrmt",
+      "poolName": "BOME / SOL",
+      "strategy": "breakout",
+      "params": {
+        "entryN": 96,
+        "exitN": 24,
+        "volMult": 1
+      },
+      "sizeUsd": 1000,
+      "costs": {
+        "feePct": 0.25,
+        "networkFeeUsd": 0.01,
+        "sqrtK": 1,
+        "maxImpact": 0.95
+      },
+      "verdictAtRegistration": "NO EDGE",
+      "quoteReserveUsd": 4231304.188031878
+    },
+    {
+      "id": "BOME-SOL-meanrev",
+      "pool": "DSUvc5qf5LJHHV5e2tD184ixotSnCnwj7i4jJa4Xsrmt",
+      "poolName": "BOME / SOL",
+      "strategy": "meanrev",
+      "params": {
+        "n": 96,
+        "z": 2.5,
+        "maxHold": 24
+      },
+      "sizeUsd": 1000,
+      "costs": {
+        "feePct": 0.25,
+        "networkFeeUsd": 0.01,
+        "sqrtK": 1,
+        "maxImpact": 0.95
+      },
+      "verdictAtRegistration": "NO EDGE",
+      "quoteReserveUsd": 4231304.188031878
+    },
+    {
+      "id": "cbBTC-SOL-momentum",
+      "pool": "CeaZcxBNLpJWtxzt58qQmfMBtJY8pQLvursXTJYGQpbN",
+      "poolName": "cbBTC / SOL",
+      "strategy": "momentum",
+      "params": {
+        "lookback": 12,
+        "threshold": 0.05,
+        "maxHold": 12
+      },
+      "sizeUsd": 1000,
+      "costs": {
+        "feePct": 0.25,
+        "networkFeeUsd": 0.01,
+        "sqrtK": 1,
+        "maxImpact": 0.95
+      },
+      "verdictAtRegistration": "INSUFFICIENT EVIDENCE",
+      "quoteReserveUsd": 2311439.611274634
+    },
+    {
+      "id": "cbBTC-SOL-breakout",
+      "pool": "CeaZcxBNLpJWtxzt58qQmfMBtJY8pQLvursXTJYGQpbN",
+      "poolName": "cbBTC / SOL",
+      "strategy": "breakout",
+      "params": {
+        "entryN": 96,
+        "exitN": 12,
+        "volMult": 1
+      },
+      "sizeUsd": 1000,
+      "costs": {
+        "feePct": 0.25,
+        "networkFeeUsd": 0.01,
+        "sqrtK": 1,
+        "maxImpact": 0.95
+      },
+      "verdictAtRegistration": "INSUFFICIENT EVIDENCE",
+      "quoteReserveUsd": 2311439.611274634
+    },
+    {
+      "id": "cbBTC-SOL-meanrev",
+      "pool": "CeaZcxBNLpJWtxzt58qQmfMBtJY8pQLvursXTJYGQpbN",
+      "poolName": "cbBTC / SOL",
+      "strategy": "meanrev",
+      "params": {
+        "n": 48,
+        "z": 2.5,
+        "maxHold": 24
+      },
+      "sizeUsd": 1000,
+      "costs": {
+        "feePct": 0.25,
+        "networkFeeUsd": 0.01,
+        "sqrtK": 1,
+        "maxImpact": 0.95
+      },
+      "verdictAtRegistration": "NO EDGE",
+      "quoteReserveUsd": 2311439.611274634
+    },
+    {
+      "id": "WETH-SOL-momentum",
+      "pool": "HktfL7iwGKT5QHjywQkcDnZXScoh811k7akrMZJkCcEF",
+      "poolName": "WETH / SOL",
+      "strategy": "momentum",
+      "params": {
+        "lookback": 48,
+        "threshold": 0.05,
+        "maxHold": 12
+      },
+      "sizeUsd": 1000,
+      "costs": {
+        "feePct": 0.25,
+        "networkFeeUsd": 0.01,
+        "sqrtK": 1,
+        "maxImpact": 0.95
+      },
+      "verdictAtRegistration": "INSUFFICIENT EVIDENCE",
+      "quoteReserveUsd": 2475478.8029651227
+    },
+    {
+      "id": "WETH-SOL-breakout",
+      "pool": "HktfL7iwGKT5QHjywQkcDnZXScoh811k7akrMZJkCcEF",
+      "poolName": "WETH / SOL",
+      "strategy": "breakout",
+      "params": {
+        "entryN": 48,
+        "exitN": 24,
+        "volMult": 1
+      },
+      "sizeUsd": 1000,
+      "costs": {
+        "feePct": 0.25,
+        "networkFeeUsd": 0.01,
+        "sqrtK": 1,
+        "maxImpact": 0.95
+      },
+      "verdictAtRegistration": "NO EDGE",
+      "quoteReserveUsd": 2475478.8029651227
+    },
+    {
+      "id": "WETH-SOL-meanrev",
+      "pool": "HktfL7iwGKT5QHjywQkcDnZXScoh811k7akrMZJkCcEF",
+      "poolName": "WETH / SOL",
+      "strategy": "meanrev",
+      "params": {
+        "n": 48,
+        "z": 2.5,
+        "maxHold": 24
+      },
+      "sizeUsd": 1000,
+      "costs": {
+        "feePct": 0.25,
+        "networkFeeUsd": 0.01,
+        "sqrtK": 1,
+        "maxImpact": 0.95
+      },
+      "verdictAtRegistration": "NO EDGE",
+      "quoteReserveUsd": 2475478.8029651227
+    },
+    {
+      "id": "MU-USDC-momentum",
+      "pool": "13MEx6gjRadJNUdmToaGSzgeWHLH7FzScUQS9Mc5nYF5",
+      "poolName": "MU / USDC",
+      "strategy": "momentum",
+      "params": {
+        "lookback": 48,
+        "threshold": 0.1,
+        "maxHold": 12
+      },
+      "sizeUsd": 1000,
+      "costs": {
+        "feePct": 0.25,
+        "networkFeeUsd": 0.01,
+        "sqrtK": 1,
+        "maxImpact": 0.95
+      },
+      "verdictAtRegistration": "INSUFFICIENT EVIDENCE",
+      "quoteReserveUsd": 825084.9224083935
+    },
+    {
+      "id": "MU-USDC-breakout",
+      "pool": "13MEx6gjRadJNUdmToaGSzgeWHLH7FzScUQS9Mc5nYF5",
+      "poolName": "MU / USDC",
+      "strategy": "breakout",
+      "params": {
+        "entryN": 48,
+        "exitN": 12,
+        "volMult": 1.5
+      },
+      "sizeUsd": 1000,
+      "costs": {
+        "feePct": 0.25,
+        "networkFeeUsd": 0.01,
+        "sqrtK": 1,
+        "maxImpact": 0.95
+      },
+      "verdictAtRegistration": "INSUFFICIENT EVIDENCE",
+      "quoteReserveUsd": 825084.9224083935
+    },
+    {
+      "id": "MU-USDC-meanrev",
+      "pool": "13MEx6gjRadJNUdmToaGSzgeWHLH7FzScUQS9Mc5nYF5",
+      "poolName": "MU / USDC",
+      "strategy": "meanrev",
+      "params": {
+        "n": 96,
+        "z": 2.5,
+        "maxHold": 24
+      },
+      "sizeUsd": 1000,
+      "costs": {
+        "feePct": 0.25,
+        "networkFeeUsd": 0.01,
+        "sqrtK": 1,
+        "maxImpact": 0.95
+      },
+      "verdictAtRegistration": "NO EDGE",
+      "quoteReserveUsd": 825084.9224083935
+    }
+  ]
+}
