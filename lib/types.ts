@@ -1,0 +1,29 @@
+/** Shared types. All timestamps are unix seconds (UTC) unless the field name says ISO. */
+export interface Bar { t: number; o: number; h: number; l: number; c: number; v: number }
+export type Timeframe = "hour" | "minute15" | "minute5";
+export const BAR_SECONDS: Record<Timeframe, number> = { hour: 3600, minute15: 900, minute5: 300 };
+export const BARS_PER_YEAR: Record<Timeframe, number> = { hour: 8760, minute15: 35040, minute5: 105120 };
+
+export type Cohort = "established" | "launch";
+export type PoolStatus = "alive" | "thin" | "dead";
+
+export interface PoolMeta {
+  address: string; name: string; dex: string;
+  base: string; baseSymbol: string; quote: string; quoteSymbol: string;
+  createdAt: string | null;
+  /** Liquidity (USD) reported by CoinGecko at collection time. */
+  reserveUsd: number | null;
+  /** Quote-side liquidity (USD) from include_composition, when CoinGecko returns it. */
+  quoteReserveUsd: number | null;
+  feePct: number | null;
+  volume24hUsd: number | null;
+  cohort: Cohort;
+  status: PoolStatus;
+  reserveAt: string;
+}
+
+export interface DataQuality { bars: number; clampedWicks: number; droppedBars: number; gaps: number; firstT: number | null; lastT: number | null }
+
+export interface SeriesFile { v: 1; pool: PoolMeta; timeframe: Timeframe; bars: [number, number, number, number, number, number][]; fetchedAt: string; endpoint: string; quality: DataQuality }
+
+export interface SourceRecord { endpoint: string; fetchedAt: string; status: number; ms: number; cached?: boolean }
