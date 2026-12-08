@@ -105,12 +105,13 @@ async function paper() {
   const reg = rd<{ books: { pool: string }[] } | null>("paper/registry.json", null);
   const uni = rd<Universe | null>("universe.json", null);
   if (!reg || !uni) { console.log("[collect] no paper registry yet"); return; }
-  const pools = [...new Set(reg.books.map((b) => b.pool))].map((a) => uni.established.pools.find((p) => p.address === a)).filter(Boolean) as PoolMeta[];
+  // Registry pools stay tracked even if they later drop out of the established cohort (fallback: metadata stored with the series).
+  const pools = [...new Set(reg.books.map((b) => b.pool))].map((a) => uni.established.pools.find((p) => p.address === a) ?? rd<SeriesFile | null>(`series/${a}.json`, null)?.pool).filter(Boolean) as PoolMeta[];
   for (const p of pools) await fetchSeries(p, "hour", 30);
   await refreshSol(2);
 }
 
-(MODE === "full" ? full() : paper()).then(() => {
+(MODE === "full" ? full().then(paper) : paper()).then(() => {
   const calls = sourceLog.filter((s) => !s.cached);
   const log = rd<any[]>("state/runs.json", []);
   log.push({ at: now, mode: MODE, calls: calls.length, failed: calls.filter((c) => c.status !== 200).length, endpoints: [...new Set(calls.map((c) => c.endpoint.split("?")[0].replace(/[1-9A-HJ-NP-Za-km-z]{32,44}(,[1-9A-HJ-NP-Za-km-z]{32,44})*/g, "{address}")))] });
