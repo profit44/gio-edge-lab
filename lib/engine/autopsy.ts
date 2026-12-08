@@ -7,7 +7,7 @@ import type { Cohort, PoolStatus, DataQuality } from "../types";
 export type Severity = "fatal" | "warning" | "info" | "positive";
 export interface Finding { id: string; severity: Severity; title: string; detail: string; evidence: Record<string, number | string | null> }
 export type Verdict = "INSUFFICIENT EVIDENCE" | "NO EDGE" | "FRAGILE EDGE" | "SURVIVES (PROVISIONAL)";
-export type Cause = "too-few-trades" | "costs" | "overfitting" | "regime" | "no-signal" | "fragility" | "concentration" | "none";
+export type Cause = "too-few-trades" | "costs" | "overfitting" | "regime" | "no-signal" | "fragility" | "concentration" | "not-significant" | "none";
 export interface Autopsy { verdict: Verdict; cause: Cause; headline: string; findings: Finding[] }
 export interface CapacityRow { sizeUsd: number; netReturnPct: number; grossReturnPct: number; trades: number }
 export interface RegimeRow { regime: string; trades: number; netPnlUsd: number; winRatePct: number }
@@ -99,7 +99,8 @@ export function autopsy(a: { wf: WFResult; strat: Strategy; capacity: CapacityRo
   } else {
     const issues: Cause[] = [];
     if (overfit) issues.push("overfitting"); if (fragile) issues.push("fragility"); if (conc) issues.push("concentration"); if (regimeDep) issues.push("regime");
-    if (m.trades < 30 || !(ds.dsr >= 0.95)) issues.push("too-few-trades");
+    if (m.trades < 30) issues.push("too-few-trades");
+    if (!(ds.dsr >= 0.95)) issues.push("not-significant");
     if (issues.length) { verdict = "FRAGILE EDGE"; cause = issues[0]; headline = `Net ${f(m.netReturnPct)}% out of sample, but: ${issues.join(", ").replace(/-/g, " ")}.`; }
     else { verdict = "SURVIVES (PROVISIONAL)"; cause = "none"; headline = `Net ${f(m.netReturnPct)}% out of sample over ${m.trades} trades, robust to parameters and deflation. Still provisional: limited history.`; }
   }
