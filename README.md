@@ -4,7 +4,16 @@
 
 GIO Edge Lab is a quantitative strategy validation engine for Solana tokens and pools, built for the CoinGecko × Superteam *Long Tail* hackathon, track **Trading & Financial Markets**. It runs momentum, breakout and mean-reversion rules on CoinGecko onchain (GeckoTerminal) OHLCV with walk-forward testing, AMM-aware slippage and fees, a launch cohort that keeps the dead pools, live paper trading with pre-registered parameters, and the **Strategy Autopsy**: a rule-by-rule explanation of why a strategy failed or held up.
 
-- Live app: **deployment pending owner approval** (see "Deployment" below). Screenshots in [docs/screenshots](docs/screenshots) are of the production build of this commit running against the live data branch.
+- Live app: https://gio-edge-lab.vercel.app (production, `main` auto-deploys via Vercel). Screenshots in [docs/screenshots](docs/screenshots) were taken before the live deploy and show the same app.
+
+## How to test in 60 seconds
+1. Open https://gio-edge-lab.vercel.app — the overview shows how many of 54 pool × strategy tests look profitable in a naive backtest vs walk-forward after costs.
+2. **Lab** (/lab): choose a stored pool, click **Run walk-forward + autopsy**. Or paste any Solana pool address, e.g. `Ennxh6huB4L8Fu4EbdUnb7SKZJQqQodmfnSyCYWSqDL7` (live CoinGecko read through the server proxy).
+3. **Autopsies** (/autopsy): click a row to see the Strategy Autopsy — verdict and the numbers behind each finding.
+4. **Survivorship** (/survivorship): 142 PumpSwap launches including dead pools vs survivor-only subsets.
+5. **Reports** (/reports): open a report and click **Verify against Solana devnet**.
+
+CoinGecko endpoints used: `/onchain/pools/megafilter`, `/onchain/networks/solana/pools/multi` (composition), `/onchain/networks/solana/pools/{address}/ohlcv/{hour|minute}`, `/onchain/networks/solana/pools/{address}`, `/coins/solana/market_chart`, `/ping` — see [docs/COINGECKO.md](docs/COINGECKO.md). Solana: read-only mainnet pool-owner checks and devnet SPL Memo report anchoring — see [docs/SOLANA.md](docs/SOLANA.md).
 - Data branch (public, append-only, written by GitHub Actions): https://github.com/profit44/gio-edge-lab/tree/data
 - Built from scratch on 8 Dec 2026, inside the hackathon window. Independent codebase; it shares conventions (CoinGecko client, devnet anchoring) with the author's GIO Flowmap but no product code.
 
@@ -73,7 +82,7 @@ npm run build && npm start
 Set `DATA_BASE_URL` to serve your own data branch.
 
 ## Deployment
-Vercel project `gio-edge-lab` (team profit44). Needs: `COINGECKO_API_KEY` set in Vercel → Settings → Environment Variables (only for live custom pools in the Lab; everything else reads the data branch). The GitHub Actions secrets `COINGECKO_API_KEY` and `DEVNET_SECRET_KEY` are set.
+Vercel project `gio-edge-lab` (team profit44), live at https://gio-edge-lab.vercel.app. `COINGECKO_API_KEY` is set in Vercel (used only for live custom pools in the Lab; everything else reads the data branch). The GitHub Actions secrets `COINGECKO_API_KEY` and `DEVNET_SECRET_KEY` are set.
 
 ## Docs
 [COINGECKO.md](docs/COINGECKO.md) · [SOLANA.md](docs/SOLANA.md) · [METHODOLOGY.md](docs/METHODOLOGY.md) · [SECURITY.md](docs/SECURITY.md) · [TESTING.md](docs/TESTING.md)
