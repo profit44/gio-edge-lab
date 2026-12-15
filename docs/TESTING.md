@@ -32,7 +32,13 @@ CoinGecko calls: first full collection 178 + 64 (3-page history) + 28 (refresh);
 ## Security
 `npx tsx scripts/security-scan.ts` → clean (tracked files on main + data branch, 2 live secret values checked). See SECURITY.md.
 
-## Not working / not verified
-- **No Vercel deployment yet**: two production deploy approval cards expired unanswered on 8 Dec. All live checks above are on a local production build of the same commit.
-- Scheduled hourly cron has not fired yet (new repository; runs so far were manual dispatches). Paper trading therefore has 0 closed bars/trades so far.
+## Status as of 8 Dec 2026 (historical)
+- **No Vercel deployment yet** at the time of writing: two production deploy approval cards expired unanswered on 8 Dec. All live checks above are on a local production build of the same commit.
+- Scheduled hourly cron had not fired yet (new repository; runs so far were manual dispatches). Paper trading therefore had 0 closed bars/trades.
 - Live custom pools on Vercel need `COINGECKO_API_KEY` set in the Vercel project.
+
+## Status as of 15 Dec 2026, ~13:15 WIB
+- The app is deployed at https://gio-edge-lab.vercel.app and auto-deploys from `main`.
+- `/api/health` returned `ok: true`, data branch reachable, `coingeckoKeyConfigured: true`, `liveCustomPoolsAvailable: true`; study computed 2026-12-15 05:16 UTC; 15 reports.
+- Scheduled runs do happen, but far less often than hourly: 14 pipeline runs between 8 Dec and 15 Dec 2026, none of them in full mode after 8 Dec 09:01 UTC, about one a day recently. Each run replays every closed hourly bar since the paper-trading start, so bars are not skipped, but ledger entries are written late (see the note on /paper).
+- `npm test`: 6 files, 36 tests passed (the 34 above plus 2 for the live-pool cohort label).

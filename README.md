@@ -4,11 +4,11 @@
 
 GIO Edge Lab is a quantitative strategy validation engine for Solana tokens and pools, built for the CoinGecko × Superteam *Long Tail* hackathon, track **Trading & Financial Markets**. It runs momentum, breakout and mean-reversion rules on CoinGecko onchain (GeckoTerminal) OHLCV with walk-forward testing, AMM-aware slippage and fees, a launch cohort that keeps the dead pools, live paper trading with pre-registered parameters, and the **Strategy Autopsy**: a rule-by-rule explanation of why a strategy failed or held up.
 
-- Live app: https://gio-edge-lab.vercel.app (production, `main` auto-deploys via Vercel). Screenshots in [docs/screenshots](docs/screenshots) were taken before the live deploy and show the same app.
+- Live app: https://gio-edge-lab.vercel.app (production, `main` auto-deploys via Vercel). Screenshots in [docs/screenshots](docs/screenshots) are from 8 Dec 2026; the study numbers on the site have been recomputed since then.
 
 ## How to test in 60 seconds
 1. Open https://gio-edge-lab.vercel.app — the overview shows how many of 54 pool × strategy tests look profitable in a naive backtest vs walk-forward after costs.
-2. **Lab** (/lab): choose a stored pool, click **Run walk-forward + autopsy**. Or paste any Solana pool address, e.g. `Ennxh6huB4L8Fu4EbdUnb7SKZJQqQodmfnSyCYWSqDL7` (live CoinGecko read through the server proxy).
+2. **Lab** (/lab): keep the first stored pool (PUMP / USDC) and click **Run walk-forward + autopsy**. The engine runs in your browser on ≈3,000 stored hourly bars and shows the full autopsy: folds, equity, capacity, regimes, parameter surface and trades. To try a pool that is not stored, paste any Solana pool address, e.g. SOL / USDC on Orca `Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE` (live CoinGecko read through the server proxy, up to 1,000 hourly bars, labelled "custom pool" unless it is in the study universe). A dead pool such as QRL / SOL `Ennxh6huB4L8Fu4EbdUnb7SKZJQqQodmfnSyCYWSqDL7` is labelled "custom pool · dead" and honestly reports that it has too little history.
 3. **Autopsies** (/autopsy): click a row to see the Strategy Autopsy — verdict and the numbers behind each finding.
 4. **Survivorship** (/survivorship): 142 PumpSwap launches including dead pools vs survivor-only subsets.
 5. **Reports** (/reports): open a report and click **Verify against Solana devnet**.
@@ -17,19 +17,19 @@ CoinGecko endpoints used: `/onchain/pools/megafilter`, `/onchain/networks/solana
 - Data branch (public, append-only, written by GitHub Actions): https://github.com/profit44/gio-edge-lab/tree/data
 - Built from scratch on 8 Dec 2026, inside the hackathon window. Independent codebase; it shares conventions (CoinGecko client, devnet anchoring) with the author's GIO Flowmap but no product code.
 
-## What the current data says (study of 8 Dec 2026, 08:27 UTC)
+## What the data says (study of 15 Dec 2026, 05:16 UTC)
 
 | | |
 |---|---|
 | Pool × strategy tests | 54 (18 established Solana pools × 3 rules, ≈3,000 hourly bars each) |
-| Naive full-history optimisation looks profitable | **29 / 54** |
-| Walk-forward, after costs, profitable | **4 / 54** |
-| Mean result per $1,000 position | naive **+2.9%** → walk-forward **−19.1%** |
-| Profitable before vs after costs (out of sample) | 21 → 4 |
-| Verdicts | 0 survive · 3 fragile edge · 35 no edge · 16 insufficient evidence |
+| Naive full-history optimisation looks profitable | **27 / 54** |
+| Walk-forward, after costs, profitable | **6 / 54** |
+| Mean result per $1,000 position | naive **+1.9%** → walk-forward **−17.8%** |
+| Profitable before vs after costs (out of sample) | 20 → 6 |
+| Verdicts | 0 survive · 5 fragile edge · 35 no edge · 14 insufficient evidence |
 | Launch cohort | 142 PumpSwap pools created 30 Nov–1 Dec 2026, **141 dead** a week later |
 
-These numbers are recomputed every pipeline run; the site shows the current ones. Nothing here is tuned to look good.
+These numbers are recomputed every pipeline run; the site shows the current ones. Nothing here is tuned to look good. The established cohort's pool list and liveness were last refreshed on 8 Dec 2026 (the daily full refresh only runs when a scheduled job happens to start in the 00:00 UTC hour).
 
 ## Pages
 
@@ -48,7 +48,7 @@ API: `/api/health`, `/api/study`, `/api/series/[address]`, `/api/backtest?pool=&
 ## Architecture
 
 ```
-GitHub Actions (hourly; daily full refresh)  .github/workflows/pipeline.yml
+GitHub Actions (scheduled hourly, daily full refresh; in practice GitHub starts the job about once a day)  .github/workflows/pipeline.yml
   scripts/collect.ts ── CoinGecko Pro API (≤7 calls/hour, ≈30/day full) ──┐
   scripts/run.ts     ── lib/engine/* (pure TS, unit-tested)               │→ study/, paper/, reports/
   scripts/anchor.ts  ── SPL Memo on Solana devnet (report SHA-256)        │
@@ -74,7 +74,7 @@ Engine (`lib/engine`): `ohlcv.ts` (parse/clean), `indicators.ts` (causal), `stra
 ```bash
 npm ci
 cp .env.example .env.local        # add COINGECKO_API_KEY (Pro or Demo plan; set COINGECKO_API_PLAN=demo for Demo)
-npm test                          # 34 unit tests, no network
+npm test                          # 36 unit tests, no network
 npx tsx scripts/collect.ts --mode full --store store   # ≈180 calls the first time (launch cohort), ≈30 afterwards
 npx tsx scripts/run.ts --store store                   # study + paper + report
 npm run build && npm start
