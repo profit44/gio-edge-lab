@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { cg, isSolanaAddress, CoinGeckoError } from "@/lib/cg/client";
 import { parseOhlcv } from "@/lib/engine/ohlcv";
-import { toPoolMeta } from "@/lib/universe";
+import { toPoolMeta, liveCohort } from "@/lib/universe";
+import { getUniverse } from "@/lib/data";
 import { toTuples } from "@/lib/engine/ohlcv";
 
 export const revalidate = 0;
@@ -18,7 +19,9 @@ export async function GET(_req: Request, ctx: { params: Promise<{ address: strin
       cg<any>(`/onchain/networks/solana/pools/${address}?include_composition=true`, { ttlSeconds: 600 }),
       cg<any>(`/onchain/networks/solana/pools/${address}/ohlcv/hour?aggregate=1&limit=1000&currency=usd`, { ttlSeconds: 600 }),
     ]);
-    const meta = toPoolMeta(poolJ?.data, "established", new Date().toISOString());
+    const uni = await getUniverse().catch(() => null);
+    const meta = toPoolMeta(poolJ?.data, liveCohort(address, uni), new Date().toISOString());
+    if (!meta) return NextResponse.json({ error: "Pool not found on CoinGecko" }, { status: 404 });
     const { bars, quality } = parseOhlcv(ohlcvJ, 3600);
     return NextResponse.json({ v: 1, pool: meta, timeframe: "hour", bars: toTuples(bars), fetchedAt: new Date().toISOString(), endpoint: "/onchain/networks/solana/pools/{address}/ohlcv/hour", quality }, { headers: { "cache-control": "s-maxage=600" } });
   } catch (e) {

@@ -1,3 +1,4 @@
+import { liveCohort } from "../lib/universe";
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -76,5 +77,18 @@ describe("report integrity", () => {
     expect(canonicalJson({ b: 1, a: [1, { d: 2, c: 3 }] })).toBe(canonicalJson({ a: [1, { c: 3, d: 2 }], b: 1 }));
     expect(reportHash({ a: 1 })).toMatch(/^[0-9a-f]{64}$/);
     expect(memoText("el-202612080800", "ab")).toBe("gio-edge-lab:v1:el-202612080800:ab");
+  });
+});
+
+describe("live pool cohort label", () => {
+  const uni = { established: { pools: [{ address: "EST111" }] }, launchCohort: { pools: [{ address: "LAUNCH111" }] } };
+  it("uses the stored cohort for pools in the study universe and 'custom' otherwise", () => {
+    expect(liveCohort("EST111", uni)).toBe("established");
+    expect(liveCohort("LAUNCH111", uni)).toBe("launch");
+    expect(liveCohort("Ennxh6huB4L8Fu4EbdUnb7SKZJQqQodmfnSyCYWSqDL7", uni)).toBe("custom");
+  });
+  it("falls back to 'custom', never 'established', when the universe cannot be read", () => {
+    expect(liveCohort("EST111", null)).toBe("custom");
+    expect(liveCohort("EST111", undefined)).toBe("custom");
   });
 });

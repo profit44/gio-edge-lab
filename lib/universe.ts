@@ -39,3 +39,14 @@ export function pickEstablished(pools: PoolMeta[], max: number): PoolMeta[] {
   }
   return [...best.values()].sort((a, b) => (b.reserveUsd ?? 0) - (a.reserveUsd ?? 0)).slice(0, max);
 }
+
+/**
+ * Cohort label for a pool looked up live by address: the stored cohort if the pool is in the study universe,
+ * otherwise "custom". A pasted pool is never called "established" just because it was looked up live
+ * (a dead launch pool would otherwise read "established · dead").
+ */
+export function liveCohort(address: string, uni: { established: { pools: { address: string }[] }; launchCohort: { pools: { address: string }[] } } | null | undefined): Cohort {
+  if (uni?.established.pools.some((p) => p.address === address)) return "established";
+  if (uni?.launchCohort.pools.some((p) => p.address === address)) return "launch";
+  return "custom";
+}

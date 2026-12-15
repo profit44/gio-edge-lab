@@ -1,5 +1,6 @@
 import type { ComboResult } from "@/lib/engine/analyze";
 import { STRATEGIES, paramKey } from "@/lib/engine/strategies";
+import { COHORT_LABEL } from "@/lib/types";
 import { EquityChart, EquityLegend, Bars } from "./Charts";
 import { VerdictBadge, Pct, num, utc, CAUSE_LABEL } from "./Bits";
 
@@ -9,7 +10,7 @@ export function ComboView({ c }: { c: ComboResult }) {
   return (
     <div>
       <div className="card hl">
-        <div className="row spread"><div className="row"><VerdictBadge v={c.autopsy.verdict} /><span className="pill">{s.name}</span><span className="pill">{c.poolName}</span><span className="pill">{c.timeframe === "hour" ? "1h bars" : c.timeframe === "minute5" ? "5m bars" : "15m bars"}</span><span className="pill">{c.cohort}{c.status !== "alive" ? ` · ${c.status}` : ""}</span></div>
+        <div className="row spread"><div className="row"><VerdictBadge v={c.autopsy.verdict} /><span className="pill">{s.name}</span><span className="pill">{c.poolName}</span><span className="pill">{c.timeframe === "hour" ? "1h bars" : c.timeframe === "minute5" ? "5m bars" : "15m bars"}</span><span className="pill">{COHORT_LABEL[c.cohort] ?? c.cohort} · {c.status}</span></div>
           {c.autopsy.cause !== "none" && <span className="small muted">Primary cause: <b style={{ color: "#e6edf3" }}>{CAUSE_LABEL[c.autopsy.cause] ?? c.autopsy.cause}</b></span>}</div>
         <h2 style={{ marginTop: 10 }}>{c.autopsy.headline}</h2>
         <div className="tiny muted">{c.bars} bars, {utc(c.firstT)} to {utc(c.lastT)} · position ${c.sizeUsd.toLocaleString("en-US")} · pool fee {c.costs.feePct}% + network ${c.costs.networkFeeUsd} per swap + modelled price impact · {c.nTrials} parameter sets tried</div>

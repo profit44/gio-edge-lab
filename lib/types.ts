@@ -4,7 +4,9 @@ export type Timeframe = "hour" | "minute15" | "minute5";
 export const BAR_SECONDS: Record<Timeframe, number> = { hour: 3600, minute15: 900, minute5: 300 };
 export const BARS_PER_YEAR: Record<Timeframe, number> = { hour: 8760, minute15: 35040, minute5: 105120 };
 
-export type Cohort = "established" | "launch";
+export type Cohort = "established" | "launch" | "custom";
+/** Human label for a cohort. "custom" = a pool pasted into the Lab and read live from CoinGecko; it belongs to neither study cohort. */
+export const COHORT_LABEL: Record<Cohort, string> = { established: "established cohort", launch: "launch cohort", custom: "custom pool (live CoinGecko)" };
 export type PoolStatus = "alive" | "thin" | "dead";
 
 export interface PoolMeta {

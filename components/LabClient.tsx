@@ -26,8 +26,10 @@ export function LabClient({ pools, sol, initialPool, initialStrategy }: { pools:
   async function load(addr: string, live: boolean): Promise<SeriesFile> {
     const key = (live ? "live:" : "") + addr;
     if (cache[key]) return cache[key];
-    const r = await fetch(live ? `/api/ohlcv/${addr}` : `/api/series/${addr}`);
-    const j = await r.json();
+    let r: Response;
+    try { r = await fetch(live ? `/api/ohlcv/${addr}` : `/api/series/${addr}`); }
+    catch { throw new Error("Network error while loading the pool data. Check your connection and try again."); }
+    const j = await r.json().catch(() => ({} as { error?: string }));
     if (!r.ok) throw new Error(j.error ?? `HTTP ${r.status}`);
     setCache((c) => ({ ...c, [key]: j }));
     return j as SeriesFile;
@@ -44,7 +46,7 @@ export function LabClient({ pools, sol, initialPool, initialStrategy }: { pools:
       if (mode === "wf") setRes(analyze({ bars, pool: s.pool, timeframe: s.timeframe, quality: s.quality, strategy, sizeUsd: size, costs, sol }));
       else {
         const st = STRATEGIES[strategy];
-        const qNow = s.pool.status === "alive" && s.pool.cohort === "established" ? s.pool.quoteReserveUsd ?? (s.pool.reserveUsd ? s.pool.reserveUsd / 2 : null) : null;
+        const qNow = s.pool.status === "alive" ? s.pool.quoteReserveUsd ?? (s.pool.reserveUsd ? s.pool.reserveUsd / 2 : null) : null;
         const r = backtest(bars, st, params, { sizeUsd: size, costs, quoteReserveNowUsd: qNow });
         const m = computeMetrics(r, bars, BARS_PER_YEAR[s.timeframe]);
         const p0 = bars[r.start]?.c ?? 1; const step = Math.max(1, Math.floor(r.t.length / 320));
@@ -68,9 +70,10 @@ export function LabClient({ pools, sol, initialPool, initialStrategy }: { pools:
           <div><label>Impact multiplier k</label><input type="number" step={0.25} min={0} value={k} onChange={(e) => setK(Math.max(0, Number(e.target.value)))} /></div>
           {mode === "single" && Object.entries(st.grid).map(([name, vals]) => <div key={name}><label>{name} (grid {vals.join("/")})</label><input type="number" step="any" value={params[name]} onChange={(e) => setParams({ ...params, [name]: Number(e.target.value) })} /></div>)}
         </div>
-        <div className="row" style={{ marginTop: 12 }}><button onClick={run} disabled={busy}>{busy ? "Running…" : mode === "wf" ? "Run walk-forward + autopsy" : "Run backtest"}</button><span className="tiny muted">{st.summary}</span></div>
+        <div className="row" style={{ marginTop: 12 }}><button onClick={run} disabled={busy || (!custom.trim() && !pool)}>{busy ? (custom.trim() ? "Loading live CoinGecko data…" : "Running…") : mode === "wf" ? "Run walk-forward + autopsy" : "Run backtest"}</button><span className="tiny muted">{st.summary}</span></div>
       </div>
-      {err && <div className="notice" style={{ marginTop: 12 }}>{err}</div>}
+      {err && <div className="notice" role="alert" style={{ marginTop: 12 }}>{err}</div>}
+      {busy && <div className="muted small" role="status" aria-live="polite" style={{ marginTop: 12 }}>{custom.trim() ? "Reading this pool from CoinGecko through the server proxy, then" : "Loading the stored series, then"} running the {mode === "wf" ? "walk-forward test and autopsy" : "backtest"} in your browser…</div>}
       {single && <div style={{ marginTop: 14 }}>
         <div className="notice">In-sample result: these parameters were picked by you, possibly after looking at this same history. Switch to walk-forward to see how the rule does when parameters are chosen only on the past.</div>
         <div className="grid g4" style={{ marginTop: 12 }}>
