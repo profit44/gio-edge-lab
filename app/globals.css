@@ -10,7 +10,14 @@ main{padding:22px 0 60px}
 h1{font-size:30px;line-height:1.15;margin:6px 0 8px}h2{font-size:20px;margin:28px 0 10px}h3{font-size:16px;margin:0 0 6px}
 .lead{color:var(--muted);max-width:820px}
 .grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr}h1{font-size:24px}}
+@media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr}h1{font-size:24px}
+/* Phones: wrap the nav so Reports and Method are visible without sideways scrolling */
+header.top .wrap{height:auto;min-height:48px;flex-wrap:wrap;row-gap:4px;padding-top:8px;padding-bottom:8px;overflow-x:visible}
+nav{display:flex;flex-wrap:wrap;row-gap:4px}
+/* Phones: keep wide tables readable and scroll them sideways instead of squeezing every column */
+.tablewrap::before{content:"Swipe sideways to see all columns →";display:block;color:var(--muted);font-size:11px;margin-bottom:4px}
+.tablewrap table{min-width:640px}.tablewrap th,.tablewrap td{white-space:nowrap}}
+button:disabled{opacity:.6;cursor:progress}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
 .card.hl{border-color:#2dd4bf55;background:linear-gradient(180deg,#10201f,#121820)}
 .stat{font-size:26px;font-weight:800}.label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.6px}
