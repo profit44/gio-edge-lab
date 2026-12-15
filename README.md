@@ -31,6 +31,9 @@ CoinGecko endpoints used: `/onchain/pools/megafilter`, `/onchain/networks/solana
 
 These numbers are recomputed every pipeline run; the site shows the current ones. Nothing here is tuned to look good. The established cohort's pool list and liveness were last refreshed on 8 Dec 2026 (the daily full refresh only runs when a scheduled job happens to start in the 00:00 UTC hour).
 
+### Pipeline cadence
+The pipeline workflow is scheduled hourly, but until 15 Dec 2026 GitHub Actions started it only about once a day on this repository (runs on the data branch: 8 Dec 20:30 UTC, then roughly one per day). Since **15 Dec 2026 07:25 UTC** it is also started every hour by `workflow_dispatch`: an external hourly trigger checks the newest entry of [`state/runs.json`](https://github.com/profit44/gio-edge-lab/blob/data/state/runs.json) and starts the workflow when it is 55 minutes old or more, and the workflow now has five schedule slots per hour with a 45-minute minimum-interval guard. Each run collects the latest closed hourly bars for the 6 paper-trading pools (7 CoinGecko calls), recomputes the study, steps the paper books and publishes one evidence report anchored on Solana devnet. The [/reports](https://gio-edge-lab.vercel.app/reports) page lists every run with its time and call count, so the cadence can be checked directly. The daily full refresh (universe and launch-cohort liveness) still only runs when a run starts in the 00:00 UTC hour.
+
 ## Pages
 
 | Page | What it answers |
@@ -48,7 +51,7 @@ API: `/api/health`, `/api/study`, `/api/series/[address]`, `/api/backtest?pool=&
 ## Architecture
 
 ```
-GitHub Actions (scheduled hourly, daily full refresh; in practice GitHub starts the job about once a day)  .github/workflows/pipeline.yml
+GitHub Actions (5 schedule slots/hour + hourly workflow_dispatch trigger)        .github/workflows/pipeline.yml
   scripts/collect.ts ── CoinGecko Pro API (≤7 calls/hour, ≈30/day full) ──┐
   scripts/run.ts     ── lib/engine/* (pure TS, unit-tested)               │→ study/, paper/, reports/
   scripts/anchor.ts  ── SPL Memo on Solana devnet (report SHA-256)        │
