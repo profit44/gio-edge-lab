@@ -1,5 +1,20 @@
 [
   {
+    "id": "el-202612162214",
+    "t": "2026-12-16T22:14:11.394Z",
+    "title": "Edge Lab evidence report 2026-12-16 22:14 UTC",
+    "hash": "1d5f8c38b2ae6f542bf44ae134c71a67db58aed6f27c96ff7ef05bf76d14d416",
+    "claims": 5,
+    "anchor": {
+      "cluster": "devnet",
+      "signature": "4cRNjnGGvBd3iTWCbp1aummaL5fc2y8Qp4fnqFb64ft6MPgdn5nn8wuwJALEYPmiGhwMBEf82AbhwgWi3eKxmBN9",
+      "memo": "gio-edge-lab:v1:el-202612162214:1d5f8c38b2ae6f542bf44ae134c71a67db58aed6f27c96ff7ef05bf76d14d416",
+      "signer": "BhaNoNBzdfNU4wBcAE3SvtR5gw5eDcTY1RmuNSMmZ8nh",
+      "slot": 533846620,
+      "at": "2026-12-16T22:14:16.734Z"
+    }
+  },
+  {
     "id": "el-202612161544",
     "t": "2026-12-16T15:44:14.999Z",
     "title": "Edge Lab evidence report 2026-12-16 15:44 UTC",
