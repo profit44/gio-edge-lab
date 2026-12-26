@@ -1,0 +1,200 @@
+{
+  "id": "el-202612260601",
+  "t": "2026-12-26T06:01:40.583Z",
+  "title": "Edge Lab evidence report 2026-12-26 06:01 UTC",
+  "methodVersion": "edge-lab-method-1.0",
+  "claims": [
+    {
+      "id": "coverage",
+      "kind": "coverage",
+      "text": "18 established Solana pools (≈3,000 hourly bars each) and a frozen launch cohort of 142 PumpSwap pools (5-minute bars) from CoinGecko onchain OHLCV.",
+      "evidence": {
+        "established": 18,
+        "launch": 142,
+        "universeUpdatedAt": "2026-12-26T00:07:40.389Z"
+      }
+    },
+    {
+      "id": "study",
+      "kind": "study",
+      "text": "Of 54 pool×strategy tests, a naive full-history optimisation looks profitable in 22; walk-forward (parameters chosen only on past data) is profitable after costs in 8. Mean result per $1,000: naive 10.0% vs walk-forward -23.3%.",
+      "evidence": {
+        "verdicts": [
+          {
+            "verdict": "SURVIVES (PROVISIONAL)",
+            "n": 0
+          },
+          {
+            "verdict": "FRAGILE EDGE",
+            "n": 6
+          },
+          {
+            "verdict": "NO EDGE",
+            "n": 35
+          },
+          {
+            "verdict": "INSUFFICIENT EVIDENCE",
+            "n": 13
+          }
+        ],
+        "causes": [
+          {
+            "cause": "no-signal",
+            "n": 18
+          },
+          {
+            "cause": "overfitting",
+            "n": 17
+          },
+          {
+            "cause": "too-few-trades",
+            "n": 13
+          },
+          {
+            "cause": "costs",
+            "n": 3
+          },
+          {
+            "cause": "regime",
+            "n": 2
+          },
+          {
+            "cause": "concentration",
+            "n": 1
+          }
+        ],
+        "naiveVsWalkForward": {
+          "combos": 51,
+          "meanFullSampleBestPct": 10.03185021763718,
+          "meanWalkForwardPct": -23.260421889218733,
+          "medianFullSampleBestPct": -1.4069920884257043,
+          "medianWalkForwardPct": -19.926328094498682,
+          "naiveProfitable": 22,
+          "wfProfitable": 8
+        },
+        "grossVsNet": {
+          "grossProfitable": 13,
+          "netProfitable": 8
+        }
+      }
+    },
+    {
+      "id": "survivorship",
+      "kind": "survivorship",
+      "text": "Momentum (default parameters) on the launch cohort: Whole cohort (dead pools included): 67 trades, net -24.0% per trade; Survivors only: pools with ≥ $10K volume after their first 24h: 42 trades, net -15.1% per trade; Survivors only: pools alive today: 3 trades, net -44.2% per trade.",
+      "evidence": {
+        "subsets": [
+          {
+            "label": "Whole cohort (dead pools included)",
+            "pools": 142,
+            "poolsTraded": 17,
+            "trades": 67,
+            "netPnlUsd": -1607.2557209776,
+            "grossPnlUsd": -671.1440650075416,
+            "netPerTradePct": -23.98889135787463,
+            "grossPerTradePct": -10.017075597127487,
+            "winRatePct": 13.432835820895523,
+            "heldIntoDeath": 4
+          },
+          {
+            "label": "Survivors only: pools with ≥ $10K volume after their first 24h",
+            "pools": 4,
+            "poolsTraded": 4,
+            "trades": 42,
+            "netPnlUsd": -633.7263056119515,
+            "grossPnlUsd": -173.47960737177402,
+            "netPerTradePct": -15.088721562189319,
+            "grossPerTradePct": -4.130466842185096,
+            "winRatePct": 19.047619047619047,
+            "heldIntoDeath": 1
+          },
+          {
+            "label": "Survivors only: pools alive today",
+            "pools": 1,
+            "poolsTraded": 1,
+            "trades": 3,
+            "netPnlUsd": -132.55215577756326,
+            "grossPnlUsd": 5.8831749639764155,
+            "netPerTradePct": -44.18405192585442,
+            "grossPerTradePct": 1.9610583213254718,
+            "winRatePct": 0,
+            "heldIntoDeath": 0
+          }
+        ],
+        "sizeUsd": 100
+      }
+    },
+    {
+      "id": "registry",
+      "kind": "registry",
+      "text": "Paper-trading registry (18 books, parameters frozen 2026-12-08T07:58:55.798Z, trading from 2026-12-08T08:00:00.000Z) has SHA-256 db315e82a7cda7484d203fe1205c48cbc90ef73e8d638aac294153ccac49dfe7.",
+      "evidence": {
+        "registryHash": "db315e82a7cda7484d203fe1205c48cbc90ef73e8d638aac294153ccac49dfe7",
+        "createdAt": "2026-12-08T07:58:55.798Z",
+        "startT": 1796716800,
+        "books": 18
+      }
+    },
+    {
+      "id": "paper",
+      "kind": "paper",
+      "text": "Paper book: 66 closed trades, realised -969.96 USD, unrealised 501508759.39 USD, 1 open position(s); 4 new ledger event(s) this run.",
+      "evidence": {
+        "totals": {
+          "realizedUsd": -969.9624234128096,
+          "unrealizedUsd": 501508759.3878712,
+          "trades": 66,
+          "open": 1,
+          "barsSinceStart": 430
+        },
+        "newEvents": [
+          {
+            "book": "BOME-SOL-momentum",
+            "type": "exit",
+            "barT": 1798261200,
+            "price": 0.0004270791694616813,
+            "pnlUsd": -47.0945685658761,
+            "recordedAt": "2026-12-26T06:01:40.583Z"
+          },
+          {
+            "book": "BOME-SOL-breakout",
+            "type": "exit",
+            "barT": 1798261200,
+            "price": 0.0004270862300427867,
+            "pnlUsd": -60.32268235493166,
+            "recordedAt": "2026-12-26T06:01:40.583Z"
+          },
+          {
+            "book": "cbBTC-SOL-breakout",
+            "type": "exit",
+            "barT": 1798257600,
+            "price": 48949.95464813251,
+            "pnlUsd": -33.10994791694975,
+            "recordedAt": "2026-12-26T06:01:40.583Z"
+          },
+          {
+            "book": "WETH-SOL-breakout",
+            "type": "exit",
+            "barT": 1798261200,
+            "price": 1553.8621090010079,
+            "pnlUsd": -12.39979639067326,
+            "recordedAt": "2026-12-26T06:01:40.583Z"
+          }
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "endpoint": "/onchain/networks/solana/pools/{address}/ohlcv/hour",
+      "fetchedAt": "2026-12-26T06:01:38.676Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/coins/solana/market_chart",
+      "fetchedAt": "2026-12-26T06:01:38.676Z",
+      "status": 200
+    }
+  ],
+  "disclaimer": "Research output. Backtests and paper trades are simulations with modelled costs; they are not financial advice and do not predict future returns."
+}
